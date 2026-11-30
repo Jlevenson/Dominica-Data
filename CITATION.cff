@@ -3,9 +3,7 @@ message: "If you use these data, please cite them as below."
 title: "Oceans Forward Dominica Data Repository"
 type: dataset
 authors:
-  - family-names: Levenson
-    given-names: J. Jacob
-    affiliation: Oceans Forward
+  - name: Oceans Forward
 license: CC-BY-4.0
 doi: 10.5281/zenodo.24202525
 version: "1.0"
