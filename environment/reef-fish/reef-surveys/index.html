@@ -457,10 +457,30 @@ dash.draw('sp-chart', (el) => {
 </script>
 
 <script>
-dash.draw('trend-rows', (tb) => {
+RF.sort = RF.sort || { key: 'odds_ratio_decade', dir: -1 };
+RF.numCols = new Set(['odds_ratio_decade', 'q', 'sightings']);
+dash.draw('trend-rows', function render(tb) {
+  const table = tb.closest('table');
+  table.querySelectorAll('thead th').forEach((th) => {
+    const k = th.dataset.field;
+    if (!th.dataset.label) th.dataset.label = th.textContent;
+    const on = RF.sort.key === k;
+    th.style.cursor = 'pointer'; th.tabIndex = 0; th.title = 'Sort by ' + th.dataset.label;
+    th.setAttribute('aria-sort', on ? (RF.sort.dir > 0 ? 'ascending' : 'descending') : 'none');
+    th.textContent = th.dataset.label + (on ? (RF.sort.dir > 0 ? ' ▲' : ' ▼') : '');
+    th.onclick = () => { RF.sort = on ? { key: k, dir: -RF.sort.dir } : { key: k, dir: RF.numCols.has(k) ? -1 : 1 }; render(tb); };
+    th.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); th.onclick(); } };
+  });
   tb.replaceChildren();
   if (!RF.ok('trends')) return;
-  const rows = dash.data('trends').data.slice().sort((a, b) => d3.descending(+a.odds_ratio_decade, +b.odds_ratio_decade));
+  const { key, dir } = RF.sort;
+  const val = (r) => (RF.numCols.has(key) ? RF.num(r[key]) : String(r[key] ?? '').toLowerCase());
+  const bad = (v) => v === '' || (typeof v === 'number' && isNaN(v));
+  const rows = dash.data('trends').data.slice().sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (bad(x) !== bad(y)) return bad(x) ? 1 : -1;
+    return dir * (x < y ? -1 : x > y ? 1 : 0);
+  });
   rows.forEach((r) => {
     const tr = document.createElement('tr');
     tr.dataset.key = encodeURIComponent(r.species);
