@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24202525.svg)](https://doi.org/10.5281/zenodo.24202525)
 
-**Cite as:** Levenson JJ (2026) Oceans Forward Dominica Data Repository, v1.0. Zenodo. https://doi.org/10.5281/zenodo.24202525
+**Cite as:** Oceans Forward (2026) Oceans Forward Dominica Data Repository, v1.0. Zenodo. https://doi.org/10.5281/zenodo.24202525
 
 One directory for every dataset Oceans Forward collects or manages in Dominica: sea turtles, telemetry, coral, BRUV, reef fish, GIS and agriculture.
 
