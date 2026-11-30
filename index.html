@@ -79,6 +79,12 @@
     .side { text-align: left; }
     select { width: 100%; }
   }
+  .cite { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin-top: 40px; }
+  .cite h2 { font-size: 17px; margin: 0 0 8px; }
+  .cite p { margin: 6px 0; }
+  .cite .ref { font-size: 15px; }
+  .cite .note { color: var(--muted); font-size: 14px; }
+  .cite button { font: inherit; font-size: 14px; margin-top: 8px; border: 1px solid var(--line); background: var(--page); color: var(--ink); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -109,6 +115,12 @@
   <div class="wrap">
     <p class="result-count" id="count" aria-live="polite"></p>
     <div id="list"></div>
+    <section class="cite" id="cite" aria-labelledby="cite-h">
+      <h2 id="cite-h">How to cite</h2>
+      <p class="ref" id="cite-text">Levenson JJ (2026) Oceans Forward Dominica Data Repository. Zenodo. <a href="https://doi.org/10.5281/zenodo.24202525">https://doi.org/10.5281/zenodo.24202525</a></p>
+      <button type="button" id="cite-copy">Copy citation</button>
+      <p class="note">When you use a single dataset, cite it as shown on its own page, together with this repository. Datasets built on other programs' data, such as REEF surveys, also give the original source to cite.</p>
+    </section>
   </div>
 </main>
 
@@ -245,6 +257,13 @@
       document.getElementById("list").innerHTML =
         `<div class="error">The catalog could not be loaded. Check that catalog.csv sits next to index.html in the repository. If you opened this file directly from your computer, the browser blocks it; view it on GitHub Pages or run a local server instead.</div>`;
     });
+</script>
+<script>
+  document.getElementById('cite-copy').addEventListener('click', async (e) => {
+    const t = document.getElementById('cite-text').innerText;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the text to copy'; }
+    setTimeout(() => { e.target.textContent = 'Copy citation'; }, 2000);
+  });
 </script>
 </body>
 </html>
