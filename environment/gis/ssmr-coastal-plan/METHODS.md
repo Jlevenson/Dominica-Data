@@ -102,4 +102,4 @@ Python (GeoPandas, Shapely, pyproj, scikit-image, SciPy, rasterio, matplotlib); 
 - UNEP-WCMC and IUCN. Protected Planet: Soufriere/Scott's Head (WDPA ID 37117). https://www.protectedplanet.net/37117
 - OpenStreetMap contributors. Coastline data, ODbL. https://www.openstreetmap.org
 - Fondation Daniel Langlois / REZDM (2018–2019). Coastal Plan – Soufrière \| Scotts Head \| Champagne.
-- Levenson JJ (2026). Oceans Forward Dominica Data Repository, v1.0. Zenodo. https://doi.org/10.5281/zenodo.24202525
+- Oceans Forward (2026). Oceans Forward Dominica Data Repository, v1.0. Zenodo. https://doi.org/10.5281/zenodo.24202525
